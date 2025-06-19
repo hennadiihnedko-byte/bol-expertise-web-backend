@@ -1,10 +1,9 @@
+const express = require('express');
 const nodemailer = require('nodemailer');
 
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
+const router = express.Router();
 
+router.post('/', async (req, res) => {
   const { subject, html } = req.body;
 
   // WARNING: For production, use environment variables for credentials!
@@ -25,6 +24,7 @@ export default async function handler(req, res) {
         'info@bol-expertise.nl',
         'peterreckers@gmail.com',
         'reckersco7@gmail.com',
+        'happyrich820@gmail.com',
       ],
       subject,
       html,
@@ -33,4 +33,6 @@ export default async function handler(req, res) {
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
-} 
+});
+
+module.exports = router; 
